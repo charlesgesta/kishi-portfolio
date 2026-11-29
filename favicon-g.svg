@@ -10,4 +10,7 @@
 <rect x="9.5" y="9.5" width="101" height="101" rx="22.5" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1"/>
 <g filter="url(#sh)">
 <path d="M78 42 A27 27 0 1 0 87 62 L61 62" fill="none" stroke="url(#k)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g fill="#F6EEFF" stroke="#7A3FC4" stroke-width="1.6" stroke-linejoin="round">
+<path d="M78 35 L85 42 L78 49 L71 42 Z"/>
+<path d="M61 55 L68 62 L61 69 L54 62 Z"/></g>
 </svg>
