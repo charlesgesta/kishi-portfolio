@@ -243,7 +243,7 @@ const style=[
  ["03_3-suburbs-indianapolis","3 Suburbs of Indianapolis","Relocation guide"],
  ["10_idaho-falls","Everything New in Idaho Falls","Local news style"]
 ];
-const pairs=[["solar","Title card and on-screen checklist"],["portland","Text overlays and B-roll"],["california","B-roll cutaways"]];
+const pairs=[["solar","Color grade and on-screen checklist"],["portland","Color grade, punch-in and captions"]];
 const side=(f,k,label,poster)=>`<div><video class="${k}" muted loop playsinline preload="none" poster="before-after/${poster}.jpg" src="before-after/${f}-${k}.mp4"></video><span class="tag">${label}</span></div>`;
 document.getElementById('ba-list').innerHTML=pairs.map(([f,n])=>`<figure class="ba ba-item"><div class="side">${side(f,'before','BEFORE',f+'-before')}${side(f,'after','AFTER',f)}</div><figcaption><b>${n}</b><button class="snd" type="button">Sound on</button></figcaption></figure>`).join('');
 const items=[...document.querySelectorAll('.ba-item')];
