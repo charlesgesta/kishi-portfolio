@@ -94,6 +94,26 @@ section{padding:92px 0}
 .work small{color:var(--mut);font-size:13px}
 .tag{position:absolute;z-index:2;top:12px;left:12px;font:600 10px Montserrat;letter-spacing:.18em;padding:6px 11px;border-radius:999px;background:rgba(20,5,43,.7);border:1px solid var(--line);color:var(--l1)}
 
+/* before and after */
+.stack{--x:50%;position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
+.stack video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;aspect-ratio:auto}
+.stack .after{clip-path:inset(0 0 0 var(--x))}
+.stack .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.stack .bar::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#14052b;font:700 17px Montserrat}
+.stack input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.stack input:focus-visible+.bar{outline:2px solid var(--l1)}
+.stack .tag,.side .tag{pointer-events:none}.stack .tag.r{left:auto;right:12px}
+.snd{background:rgba(20,5,43,.7);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 12px Montserrat;cursor:pointer;white-space:nowrap}
+.stack .snd{position:absolute;right:12px;bottom:12px;z-index:3}
+.ba-list{display:grid;gap:28px}
+.ba{margin:0;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.side div{position:relative;aspect-ratio:16/9;background:#000}
+.side video{display:block;width:100%;height:100%;object-fit:cover}
+.ba figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.ba figcaption b{font-size:15px}
+@media(max-width:760px){.side{grid-template-columns:1fr}}
+
 /* services */
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
 .panel{padding:30px;border-radius:18px;background:linear-gradient(160deg,rgba(40,16,80,.55),rgba(15,6,32,.6));border:1px solid var(--line)}
@@ -137,7 +157,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mut);font-size:13px;let
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="logo/kishi-mark.svg" alt=""><div><b>KISHI</b><span>MOTION STUDIO</span></div></a>
-  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a class="btn" href="mailto:irvincharlesgesta@gmail.com">Free sample edit</a></div>
+  <div class="links"><a href="#work">Work</a><a href="#before-after">Before &amp; After</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a class="btn" href="mailto:irvincharlesgesta@gmail.com">Free sample edit</a></div>
 </div></nav>
 
 <main id="top">
@@ -146,7 +166,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mut);font-size:13px;let
   <h1>Edits that make viewers <em>stay</em>.</h1>
   <p>Cinematic pacing, custom animated graphics and polished sound for creators who want their videos to look as good as their ideas.</p>
   <div class="cta"><a class="btn" href="mailto:irvincharlesgesta@gmail.com">Get a free sample edit</a><a class="btn ghost" href="#work">Watch the work</a></div>
-  <div class="stage"><video controls muted playsinline preload="metadata" poster="posters/08_7-biggest-worries.jpg" src="clips/08_7-biggest-worries.mp4"></video></div>
+  <div class="stage ba-item"><div class="stack"><video class="before" muted loop playsinline preload="metadata" poster="before-after/worries-before.jpg" src="before-after/worries-before.mp4"></video><video class="after" muted loop playsinline preload="metadata" poster="before-after/worries.jpg" src="before-after/worries-after.mp4"></video><span class="tag">BEFORE</span><span class="tag r">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"><div class="bar"></div><button class="snd" type="button">Sound on</button></div></div>
   <div class="stats"><div><b>1000+</b><span>VIDEOS DELIVERED</span></div><div><b>24h</b><span>TYPICAL TURNAROUND</span></div><div><b>1080p-4K</b><span>SOURCE FOOTAGE</span></div></div>
 </header>
 
@@ -158,6 +178,11 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mut);font-size:13px;let
   <h3 class="sub">Editing style</h3>
   <p class="subp">Explainers, area guides and comparisons with custom graphics, pacing and sound.</p>
   <div class="grid" id="grid-style"></div>
+</div></section>
+
+<section id="before-after"><div class="wrap">
+  <div class="head"><span class="eyebrow">BEFORE &amp; AFTER</span><h2>Same moment, side by side.</h2><p>Raw footage on the left, the finished edit on the right.</p></div>
+  <div class="ba-list" id="ba-list"></div>
 </div></section>
 
 <section id="services"><div class="wrap">
@@ -205,6 +230,7 @@ const tours=[
  ["02_quail-hollow","Quail Hollow","Neighborhood tour"]
 ];
 const style=[
+ ["08_7-biggest-worries","7 Biggest Worries","Seller guide"],
  ["06_east-vs-west-portland","East vs West Portland","Animated map graphics"],
  ["09_solar-panels","Solar Panels Before Selling","Long-form with custom hook"],
  ["11_spring-hill","Everything New & Coming Soon in Spring Hill","Local news style"],
@@ -217,6 +243,19 @@ const style=[
  ["03_3-suburbs-indianapolis","3 Suburbs of Indianapolis","Relocation guide"],
  ["10_idaho-falls","Everything New in Idaho Falls","Local news style"]
 ];
+const pairs=[["solar","Title card and on-screen checklist"],["portland","Text overlays and B-roll"],["california","B-roll cutaways"]];
+const side=(f,k,label,poster)=>`<div><video class="${k}" muted loop playsinline preload="none" poster="before-after/${poster}.jpg" src="before-after/${f}-${k}.mp4"></video><span class="tag">${label}</span></div>`;
+document.getElementById('ba-list').innerHTML=pairs.map(([f,n])=>`<figure class="ba ba-item"><div class="side">${side(f,'before','BEFORE',f+'-before')}${side(f,'after','AFTER',f)}</div><figcaption><b>${n}</b><button class="snd" type="button">Sound on</button></figcaption></figure>`).join('');
+const items=[...document.querySelectorAll('.ba-item')];
+const mute=()=>items.forEach(x=>{x.querySelectorAll('video').forEach(v=>v.muted=true);x.querySelector('.snd').textContent='Sound on'});
+items.forEach(item=>{
+  const b=item.querySelector('video.before'),a=item.querySelector('video.after'),btn=item.querySelector('.snd'),range=item.querySelector('input');
+  if(range)range.addEventListener('input',e=>item.querySelector('.stack').style.setProperty('--x',e.target.value+'%'));
+  const play=()=>[b,a].forEach(v=>v.play().catch(()=>{}));
+  a.addEventListener('timeupdate',()=>{if(Math.abs(a.currentTime-b.currentTime)>.15)b.currentTime=a.currentTime});
+  btn.addEventListener('click',()=>{const on=a.muted;mute();if(on){a.muted=false;btn.textContent='Sound off';play()}});
+  new IntersectionObserver(([e])=>{e.isIntersecting?play():[b,a].forEach(v=>v.pause())},{threshold:.25}).observe(item);
+});
 const lb=document.getElementById('lb'),lv=lb.querySelector('video');
 const open=e=>{const w=e.target.closest('.work');if(!w)return;lv.src=`clips/${w.dataset.f}.mp4`;lb.classList.add('on');lv.play().catch(()=>{})};
 const render=(id,list)=>{const g=document.getElementById(id);g.innerHTML=list.map(([f,t,s],i)=>`<article class="work" data-f="${f}"><div class="thumb" style="background-image:url('posters/${f}.jpg')"><span class="tag">${String(i+1).padStart(2,'0')}</span><span class="play"></span></div><div class="meta"><h3>${t}</h3><small>${s}</small></div></article>`).join('');g.addEventListener('click',open)};
